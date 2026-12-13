@@ -32,7 +32,7 @@ Training evaluation and `scripts/inference/span/evaluate.py` decode the same way
 
 ```bash
 python scripts/inference/span/evaluate.py --model checkpoints/gemma-4-e2b-span/checkpoint-1000 \
-    --eval_data data/span/test --seed 0 --output result.json
+    --eval_data buxtcodes/GemmaSpan-eval --seed 0 --output result.json
 ```
 
 The script scores a checkpoint or the release, on a directory of `.jsonl` files or a hub dataset. `--seed` picks the sample of `--max_records_per_file` records from each file. For the release it also draws the heads. The `score` is the mean over files of the gated token F1 over every question. An answerable question scores its token F1. An unanswerable question scores 1 when the model predicts nothing. A question that does not fit a row of `--max_length` tokens scores 0, and `coverage` gives the share that was scored. The output also holds exact span, span F1, `empty_on_answerable`, zero-span correctness, abstain AUROC, F1 and ECE, and confidence ECE.

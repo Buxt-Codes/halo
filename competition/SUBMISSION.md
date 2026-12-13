@@ -57,9 +57,10 @@ The command in `submission.yaml` first downloads this method from the public for
 python scripts/inference/span/evaluate.py --model buxtcodes/GemmaSpan-E2B --eval_data buxtcodes/GemmaSpan-eval --seed 0
 ```
 
-Train it with one command.
+Train it with the command below. The recipe reads `./data/span`, which `scripts/before_training/prepare_span_dataset.py` writes from `train.jsonl` and `dev.jsonl` of `buxtcodes/GemmaSpan-data`.
 
 ```bash
+python scripts/before_training/prepare_span_dataset.py --train train.jsonl --dev dev.jsonl --output_dir data/span
 torchrun --nproc_per_node=1 scripts/training/span.py examples/span/gemma4/gemma4-e2b-span.yaml --report_to=none
 ```
 
