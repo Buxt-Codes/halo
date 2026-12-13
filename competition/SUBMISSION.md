@@ -51,6 +51,8 @@ On the full test split of 91,458 questions in 31 files, GemmaSpan scores 0.5891.
 
 Score the model with one command. It needs one GPU and takes about 2 minutes. For the base model, use `--model google/gemma-4-E2B`.
 
+The command in `submission.yaml` first downloads this method from the public fork at commit `74e0936c8935`, then runs the script below. So it also runs on an unmodified checkout of the base commit.
+
 ```bash
 python scripts/inference/span/evaluate.py --model buxtcodes/GemmaSpan-E2B --eval_data buxtcodes/GemmaSpan-eval --seed 0
 ```
