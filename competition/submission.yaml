@@ -169,7 +169,7 @@ artifacts: []       # paths with logs, traces or profiles
 agents:
   - {name: "Claude Code", model: "claude-sonnet-5-5"}
   - {name: "Claude Code", model: "claude-opus-5-5"}          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Full held-out test split (31 files, 91,458 questions, scored on a Modal H100): 0.5891 for buxtcodes/GemmaSpan-E2B."           # free form: anything else the judges should know
+notes: "Full held-out test split (31 files, 91,458 questions, scored on a Modal H100): 0.5891 for buxtcodes/GemmaSpan-E2B. The base commit has no span code, so run.command needs this branch. The base model is scored with the same script and --model google/gemma-4-E2B."           # free form: anything else the judges should know
 limitations: "Gemma 4 only, on FSDP2 data parallelism: CP, PP, TP, EP and LoRA are refused. Trained on one H100 and tested on an RTX 3090 Ti; not run on Blackwell or on more than one GPU. The model points at text and computes nothing, so prompted Gemma with reasoning does better on counterfactual documents and arithmetic. Several source datasets are research-only or non-commercial (NewsQA, TriviaQA, SearchQA, CoNLL-2003, OntoNotes, Pile-NER-type CC BY-NC 4.0)."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
