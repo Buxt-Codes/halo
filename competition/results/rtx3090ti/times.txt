@@ -1,0 +1,7 @@
+google/gemma-4-E2B seed 0 seconds 14
+google/gemma-4-E2B seed 1 seconds 13
+google/gemma-4-E2B seed 2 seconds 13
+buxtcodes/GemmaSpan-E2B seed 0 seconds 31
+buxtcodes/GemmaSpan-E2B seed 1 seconds 31
+buxtcodes/GemmaSpan-E2B seed 2 seconds 31
+SUBMITEVALDONE

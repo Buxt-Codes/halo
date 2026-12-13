@@ -1,0 +1,54 @@
+✓ Initialized. View run at 
+https://modal.com/apps/buxt-codes/main/ap-jJfWPAsxdKM0h0FJcBIJbP
+✓ Created objects.
+├── ✓ Uploaded /tmp/claude-1001/s/371220772807/scratchpad/modal/judge.py
+├── ✓ Uploaded /tmp/claude-1001/s/371220772807/scratchpad/modal/base.tar.gz
+├── ✓ Uploaded /tmp/claude-1001/s/371220772807/scratchpad/modal/sub.tar.gz
+├── ✓ Uploaded /tmp/claude-1001/s/371220772807/scratchpad/modal/smoke_check.py
+├── ✓ Created Function inspect.
+├── ✓ Created Function run_evals.
+└── ✓ Created Function smoke.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+base/run 0 64.2 ['score=0.7633 seed=0 coverage=1.0000 model=buxtcodes/GemmaSpan-E2B']
+base/base:0 0 48.8 ['score=0.2662 seed=0 coverage=1.0000 model=google/gemma-4-E2B']
+base/trained:1 0 29.9 ['score=0.7636 seed=1 coverage=1.0000 model=buxtcodes/GemmaSpan-E2B']
+base/trained:2 0 32.3 ['score=0.7582 seed=2 coverage=1.0000 model=buxtcodes/GemmaSpan-E2B']
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+sub/run 0 26.3 ['score=0.7633 seed=0 coverage=1.0000 model=buxtcodes/GemmaSpan-E2B']
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+base/base:1 0 28.7 ['score=0.1095 seed=1 coverage=1.0000 model=google/gemma-4-E2B']
+base/base:2 0 27.7 ['score=0.3121 seed=2 coverage=1.0000 model=google/gemma-4-E2B']
+wrote evals.json wall 267.9
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/buxt-codes/main/ap-jJfWPAsxdKM0h0FJcBIJbP

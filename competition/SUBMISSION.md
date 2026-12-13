@@ -34,7 +34,7 @@ A document and all its questions share one packed row. The document is read once
 
 ## Results
 
-The score is the mean over files of the gated token F1. It is measured on the 743 questions of `buxtcodes/GemmaSpan-eval`, on one RTX 3090 Ti.
+The score is the mean over files of the gated token F1. It is measured on `buxtcodes/GemmaSpan-eval`, which has 743 questions and gives about 690 per seed, on one RTX 3090 Ti.
 
 | Seed | Base model | GemmaSpan |
 |---|---|---|

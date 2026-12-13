@@ -1,0 +1,67 @@
+✓ Initialized. View run at 
+https://modal.com/apps/buxt-codes/main/ap-NITiHjCECQVpePyLoJr4M1
+Building image im-4fltgZgc4RUcO08rcLdxdb
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 4.32s
+
+Built image im-4fltgZgc4RUcO08rcLdxdb in 14.72s
+
+
+Building image im-MCC31m8hoF1hwSWipMpehe
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 4.09s
+
+Built image im-MCC31m8hoF1hwSWipMpehe in 7.69s
+
+
+✓ Created objects.
+├── ✓ Uploaded /tmp/claude-1001/s/371220772807/scratchpad/modal/judge.py
+├── ✓ Uploaded /tmp/claude-1001/s/371220772807/scratchpad/modal/base.tar.gz
+├── ✓ Uploaded /tmp/claude-1001/s/371220772807/scratchpad/modal/sub.tar.gz
+├── ✓ Uploaded /tmp/claude-1001/s/371220772807/scratchpad/modal/smoke_check.py
+├── ✓ Created Function inspect.
+├── ✓ Created Function run_evals.
+└── ✓ Created Function smoke.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+wrote smoke4.json wall 328.2
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/buxt-codes/main/ap-NITiHjCECQVpePyLoJr4M1

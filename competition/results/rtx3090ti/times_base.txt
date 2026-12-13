@@ -1,0 +1,4 @@
+BASE seed 0 seconds 36
+BASE seed 1 seconds 34
+BASE seed 2 seconds 36
+BASEDONE
