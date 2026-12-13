@@ -1,9 +1,6 @@
-"""Source registry and per-source adapters of GemmaSpan-data, plus the label hygiene and split rules they share.
-
-Every adapter yields records {id, src, doc, group, split_hint, questions: [{text, spans, answerable}]}, where ``group``
-is the unit that never straddles splits and ``split_hint`` is the source's own split: "train" or "val" (the held-out
-test set). ``adapter_drops`` counts the answers an adapter could not label.
-"""
+"""Every dataset GemmaSpan-data uses, with one loader per source and the licence of each. A loader yields records
+{id, src, doc, group, split_hint, questions: [{text, spans, answerable}]}. A group never crosses splits, and split_hint
+is the source's own split, "train" or "val" (the held-out test set)."""
 
 import collections
 import dataclasses
@@ -15,9 +12,9 @@ import zipfile
 from collections.abc import Callable
 
 import pyarrow.parquet as pq
+from common import RAW, doc_hash, uniform_hash
 from datasets import load_dataset
 from huggingface_hub import hf_hub_download
-from records import RAW, doc_hash, uniform_hash
 
 CONV = "refs/convert/parquet"
 MARK = re.compile(r"\[(?:TLE|DOC|PAR)\]")

@@ -1,6 +1,6 @@
-"""Quality gates over work/assembled: span bounds, answerable flags, token counts, duplicate (doc, question) pairs,
-group and document-hash leakage between train, dev, cal and the test files, and derived negatives whose donor answer
-appears in the document. Writes work/validation.json."""
+"""Checks the assembled files and writes the counts to work/validation.json. It checks span bounds, answerable flags,
+token counts and repeated (document, question) pairs. It also checks for groups or documents shared between train,
+dev, cal and the tests, and for negatives whose donor answer appears in the document."""
 
 import collections
 import json
@@ -8,7 +8,7 @@ import logging
 import os
 import time
 
-from records import ASSEMBLED, MAX_TOKENS, WORK, doc_hash, full_hash, jl_iter
+from common import ASSEMBLED, MAX_TOKENS, WORK, doc_hash, full_hash, jl_iter
 
 logger = logging.getLogger(__name__)
 

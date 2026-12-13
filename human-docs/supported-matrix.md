@@ -85,7 +85,7 @@ export are verified.
 | DPO / KTO | `scripts/training/preference/{dpo,kto}.py` | No | Yes | reference log-prob sums block CP; PP needs precomputed reference log-probs, and KTO `loss_type: apo_zero_unpaired` |
 | Reward modeling | `scripts/training/reward/reward_model.py` | No | Yes | full-sequence pooling blocks CP |
 | Classification | `scripts/training/classification.py` | No | Yes | full-sequence pooling blocks CP |
-| Span extraction | `scripts/training/span.py` | No | No | Gemma 4 only; the heads read several layers and every question's document window |
+| Span extraction | `scripts/training/span.py` | No | No | Gemma 4 only. The heads read several layers and the document of every question |
 | Offline GRPO | `scripts/training/grpo/offline.py` | Yes | Yes | CP is full fine-tuning only: PEFT, native expert LoRA and an explicit `ref_model` are rejected |
 | Online GRPO (RLVR) | `scripts/training/grpo/online.py` | No | No | needs vLLM; `--use_sdpg=true` runs online SDPG |
 | Async GRPO with environments | `scripts/training/grpo/environmental.py` | No | No | needs Ray and a vLLM or SGLang server |

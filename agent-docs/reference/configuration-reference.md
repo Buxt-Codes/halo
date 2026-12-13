@@ -439,13 +439,13 @@ The class also overrides four `TrainingArguments` defaults: `learning_rate=1e-6`
 
 ## SpanConfig
 
-`SpanTrainer`. **Source:** `halo/configs/span.py`. The loss terms are in [Span extraction](../training-methods/span.md#objective).
+`SpanTrainer`. **Source:** `halo/configs/span.py`. [Span extraction](../training-methods/span.md#objective) explains the loss.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `max_length` | `int` | `32768` | Tokens per packed row. A document whose prefix and shortest question exceed it is dropped. |
+| `max_length` | `int` | `32768` | Tokens per packed row. A question that does not fit in a row beside its document is dropped. |
 | `disable_dropout` | `bool` | `True` | Disable dropout. |
-| `remove_unused_columns` | `bool` | `False` | Keeps the layout columns the model's forward takes by name. |
+| `remove_unused_columns` | `bool` | `False` | Keep the layout columns that the model's forward takes by name. |
 | `positive_weight` | `float` | `3.0` | `pos_weight` of the inside and begin binary cross-entropy. |
 | `unanswerable_weight` | `float` | `0.5` | Weight of an unanswerable question's per-token loss against an answerable one's. |
 | `begin_weight` | `float` | `0.5` | Weight of the begin channel against the inside channel. |
@@ -455,13 +455,13 @@ The class also overrides four `TrainingArguments` defaults: `learning_rate=1e-6`
 | `fire_weight` | `float` | `0.1` | Weight of the must-fire term. |
 | `fire_margin` | `float` | `1.0` | Margin of the must-fire term. |
 | `none_start_fraction` | `float` | `0.3` | Fraction of training before the zero-span term starts. |
-| `none_ramp_fraction` | `float` | `0.2` | Fraction of training over which the zero-span term ramps to full weight; above 0, and at most 1 with `none_start_fraction`. |
+| `none_ramp_fraction` | `float` | `0.2` | Fraction of training over which the zero-span term ramps to full weight. It is above 0, and its sum with `none_start_fraction` is at most 1. |
 | `abstain_weight` | `float` | `0.5` | Weight of the answerable-logit loss. |
 | `confidence_weight` | `float` | `0.3` | Weight of the ordinal confidence loss. |
-| `norm_tokens` | `int` | `1536` | Document length past which a question's negative tokens scale by `norm_tokens` over its length. |
-| `boundary_tokens` | `int` | `16` | Negative tokens within this many tokens of gold keep full weight when negatives are scaled down. |
+| `norm_tokens` | `int` | `1536` | Document length in tokens past which a question's negative tokens are scaled by `norm_tokens` divided by that length. |
+| `boundary_tokens` | `int` | `16` | Negative tokens this close to gold keep full weight when negatives are scaled down. |
 | `answer_threshold` | `float` | `0.5` | Answerable probability under which a question counts as predicting nothing. |
-| `peak_ratio` | `float` | `0.7` | Each question decodes at this share of its strongest inside probability, never under 0.05. |
+| `peak_ratio` | `float` | `0.7` | Each question keeps the tokens above this share of its highest inside probability, and never under 0.05. |
 
 ## ClassificationConfig
 
