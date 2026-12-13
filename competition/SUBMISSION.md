@@ -22,6 +22,7 @@ update this file in the same commit as the manifest, and state no number here th
 | Training data | https://huggingface.co/datasets/buxtcodes/GemmaSpan-data |
 | Eval data | https://huggingface.co/datasets/buxtcodes/GemmaSpan-eval |
 | Code | https://github.com/Buxt-Codes/halo/tree/work |
+| X post | https://x.com/buxt05/status/2132144274871607311 |
 
 ## What it does
 
