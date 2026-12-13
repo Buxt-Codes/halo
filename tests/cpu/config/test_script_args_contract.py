@@ -20,6 +20,7 @@ from halo.configs.preference import DPOScriptArguments, KTOScriptArguments, SMPO
 from halo.configs.reward import RewardScriptArguments
 from halo.configs.script_arguments import GenerationEvalArguments
 from halo.configs.sft import SFTScriptArguments
+from halo.configs.span import SpanScriptArguments
 from halo.entrypoints.run_setup import _configure_tracking_env_vars
 
 # Pinned by name: a class declaring no ``PROJECT_NAME`` inherits a parent's project and silently files its runs under
@@ -37,6 +38,7 @@ _PROJECT_NAMES = {
     SFTScriptArguments: "sft-tuning",
     SMPOScriptArguments: "smpo-tuning",
     SelfDistillScriptArguments: "self-distillation",
+    SpanScriptArguments: "span",
 }
 
 # Fields a class refuses to default; supplied so the class can be constructed at all.

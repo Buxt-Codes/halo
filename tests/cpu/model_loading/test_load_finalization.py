@@ -75,6 +75,7 @@ TOOL_DRIVER_ROOTS = (
 # An uninitialized buffer here becomes numbers the operator acts on, with no other symptom.
 INFERENCE_TOOL_LOADERS = (
     ("halo/entrypoints/reward_scoring.py", "load_reward_model"),
+    ("halo/entrypoints/span_evaluation.py", "load_span_model"),
     ("halo/data/deduplication.py", "compute_embeddings"),
     ("halo/checkpoint/tools/bf16_conversion.py", "_load_verified"),
 )

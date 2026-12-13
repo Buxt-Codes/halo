@@ -137,6 +137,7 @@ from tests.common.models import (
     TINY_COHERE2_MOE_CONFIG,
     TINY_DSV4_CONFIG,
     TINY_GEMMA4_MOE_CONFIG,
+    TINY_GEMMA4_SPAN_CONFIG,
     TINY_GEMMA4_VISION_CONFIG,
     TINY_GEMMA4_WIDE_HEAD_CONFIG,
     TINY_GLM4_MOE_LITE_CONFIG,
@@ -446,6 +447,13 @@ def _tiny_gemma4(overrides: dict) -> PreTrainedModel:
     return Gemma4ForCausalLM(Gemma4TextConfig(**config))
 
 
+def _tiny_gemma4_span(overrides: dict) -> PreTrainedModel:
+    """The span model's backbone as a Gemma 4 composite with no towers, whose per-layer input table follows the vocab."""
+    text = {**TINY_GEMMA4_SPAN_CONFIG, **overrides}
+    text["vocab_size_per_layer_input"] = text["vocab_size"]
+    return Gemma4ForConditionalGeneration(Gemma4Config(text_config=text, vision_config=None, audio_config=None))
+
+
 def _tiny_zaya(overrides: dict) -> PreTrainedModel:
     """Random init zeroes ``ZayaQKNorm.temp``, which zeroes every key and every gradient into q and k; a release
     carries it learned."""
@@ -737,6 +745,7 @@ TINY_SLIDING_DENSE_FAMILIES: dict[str, TinyFamily] = {
     "mistral": TinyFamily(_causal(MistralConfig, MistralForCausalLM, TINY_MISTRAL_SLIDING_CONFIG)),
     "olmo3": TinyFamily(_causal(Olmo3Config, Olmo3ForCausalLM, TINY_ALTERNATING_SLIDING_CONFIG)),
 }
+TINY_GEMMA4_SPAN_FAMILY = TinyFamily(_tiny_gemma4_span, load_class=AutoModelForImageTextToText)
 TINY_DENSE_FAMILY = TinyFamily(_causal(Qwen3Config, Qwen3ForCausalLM, TINY_QWEN3_CONFIG), ulysses_cp=True)
 # Gated DeltaNet and attention layers, which the MoE roster does not carry.
 TINY_QWEN35_DENSE_FAMILY = TinyFamily(

@@ -109,6 +109,7 @@ them ([Reference model](../training-methods/grpo/offline.md#reference-model)).
 | `DistributedKTOTrainer` | `KTOTrainer` | No | Yes (`apo_zero_unpaired`, precompute-only) |
 | `DistributedRewardTrainer` | `RewardTrainer` | No | Yes |
 | `ClassificationTrainer` | `Trainer` | No | Yes |
+| `SpanTrainer` | `Trainer` | No | No |
 | `DistributedOnlineGRPOTrainer` | `GRPOTrainer` | No | No |
 | `DistributedSDPGTrainer` | `DistributedOnlineGRPOTrainer` | No | No |
 | `DistributedAsyncEnvironmentalGRPOTrainer` | `GRPOTrainer` | No | No |

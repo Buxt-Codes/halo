@@ -202,6 +202,7 @@ Each trainer combines a **trainer config** (hyperparameters) with **script argum
 | `DistributedAsyncEnvironmentalGRPOTrainer` | [GRPOConfig](#trl-trainer-configs) (TRL) + [EnvironmentConfig](#environmentconfig) + [AsyncRolloutConfig](#asyncrolloutconfig) | [EnvironmentalGRPOScriptArguments](#environmentalgrposcriptarguments) | `grpo/environmental.py` |
 | `DistributedRewardTrainer` | [RewardConfig](#trl-trainer-configs) (TRL) | [RewardScriptArguments](#other-script-arguments) | `reward/reward_model.py` |
 | `ClassificationTrainer` | [ClassificationConfig](#classificationconfig) | [ClassificationScriptArguments](#other-script-arguments) | `classification.py` |
+| `SpanTrainer` | [SpanConfig](#spanconfig) | [SpanScriptArguments](#other-script-arguments) | `span.py` |
 | `DistributedTeacherDistillationTrainer` | [TeacherDistillationConfig](#teacherdistillationconfig) | [TeacherDistillScriptArguments](#teacherdistillscriptarguments) | `distillation/teacher_distill.py` |
 | `DistributedSelfDistillationTrainer` (offline SDPG) | [SFTConfig](#trl-trainer-configs) (TRL) | [SelfDistillScriptArguments](#selfdistillscriptarguments) | `distillation/self_distill.py` |
 | `EmbeddingTrainer` | [EmbeddingConfig](#embeddingconfig) (extends `SentenceTransformerTrainingArguments`) | [EmbeddingScriptArguments](#other-script-arguments) | `embedding.py` |
@@ -435,6 +436,32 @@ The class also overrides four `TrainingArguments` defaults: `learning_rate=1e-6`
 | `train_on_completions_only` | `bool` | `True` | Mask prompt tokens, train only on assistant completions (text and VLM paths alike). |
 | `assistant_message_template` | `str \| None` | `None` | The rendered assistant-turn prefix of the model's chat template; required when `train_on_completions_only` is on (no default fits every template — a missing or mismatched marker raises at startup) and refused when it is off. |
 | `interleaved_thinking` | `bool` | `False` | Pass `clear_thinking=False` to `apply_chat_template` (GLM-family templates). Text-only: the VLM path raises (no supported VLM template has the switch). |
+
+## SpanConfig
+
+`SpanTrainer`. **Source:** `halo/configs/span.py`. The loss terms are in [Span extraction](../training-methods/span.md#objective).
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `max_length` | `int` | `32768` | Tokens per packed row. A document whose prefix and shortest question exceed it is dropped. |
+| `disable_dropout` | `bool` | `True` | Disable dropout. |
+| `remove_unused_columns` | `bool` | `False` | Keeps the layout columns the model's forward takes by name. |
+| `positive_weight` | `float` | `3.0` | `pos_weight` of the inside and begin binary cross-entropy. |
+| `unanswerable_weight` | `float` | `0.5` | Weight of an unanswerable question's per-token loss against an answerable one's. |
+| `begin_weight` | `float` | `0.5` | Weight of the begin channel against the inside channel. |
+| `none_weight` | `float` | `0.2` | Weight of the zero-span term. |
+| `none_margin` | `float` | `1.0` | Margin of the zero-span term. |
+| `peak_weight` | `float` | `0.1` | Weight of the listwise term. |
+| `fire_weight` | `float` | `0.1` | Weight of the must-fire term. |
+| `fire_margin` | `float` | `1.0` | Margin of the must-fire term. |
+| `none_start_fraction` | `float` | `0.3` | Fraction of training before the zero-span term starts. |
+| `none_ramp_fraction` | `float` | `0.2` | Fraction of training over which the zero-span term ramps to full weight; above 0, and at most 1 with `none_start_fraction`. |
+| `abstain_weight` | `float` | `0.5` | Weight of the answerable-logit loss. |
+| `confidence_weight` | `float` | `0.3` | Weight of the ordinal confidence loss. |
+| `norm_tokens` | `int` | `1536` | Document length past which a question's negative tokens scale by `norm_tokens` over its length. |
+| `boundary_tokens` | `int` | `16` | Negative tokens within this many tokens of gold keep full weight when negatives are scaled down. |
+| `answer_threshold` | `float` | `0.5` | Answerable probability under which a question counts as predicting nothing. |
+| `peak_ratio` | `float` | `0.7` | Each question decodes at this share of its strongest inside probability, never under 0.05. |
 
 ## ClassificationConfig
 
@@ -723,6 +750,7 @@ These extend `CommonScriptArguments` with minimal additions:
 | `KTOScriptArguments` | `halo/configs/preference.py` | `completion_field` (`"completion"`), `label_field` (`"label"`) — KTO takes *unpaired* `{prompt, completion, label}` rows, or text `chosen`/`rejected` pairs that the trainer unpairs — and `images_field` (`None`) — VLM only: renamed to TRL's `images` spelling; the vision path refuses `precompute_ref_log_probs` and paired columns |
 | `RewardScriptArguments` | `halo/configs/reward.py` | `images_field` (`None`) — VLM only: image column, renamed to `images` and merged into the shared prompt conversation; declares the run VLM on a score-headed multimodal checkpoint ([reward VLMs](../training-methods/reward-modeling.md#vision-language)) |
 | `ClassificationScriptArguments` | `halo/configs/classification.py` | `text_field` (`None`) — raw-text column wrapped as one user turn when the dataset has no `prompt` conversation (e.g. text/label sets like imdb) |
+| `SpanScriptArguments` | `halo/configs/span.py` | *None.* |
 | `EmbeddingScriptArguments` | `halo/configs/embedding.py` | *None.* The script refuses inherited knobs it has no stage for: `pad_token`, `bos_token`, `eos_token`, `chat_template`, `force_chat_template`, `added_special_tokens`, `unfreeze_layers_patterns`, `freeze_layers_patterns`, `tools_field`, `reasoning_effort_field`, `log_decoded_samples`, `text_only_model` and a non-default `tokenizer_backend` |
 
 ## YAML shape

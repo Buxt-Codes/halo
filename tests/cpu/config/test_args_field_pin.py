@@ -34,6 +34,7 @@ _EXPECTED = {
     "ClassificationScriptArguments": {
         "text_field": "None",
     },
+    "SpanScriptArguments": {},
     "CommonScriptArguments": {
         "added_special_tokens": "None",
         "allow_optimizer_warm_restart": "False",

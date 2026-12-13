@@ -214,14 +214,15 @@ def _resolve_sliding_kernel_options(query: torch.Tensor) -> dict | None:
     return _COMPACT_SLIDING_KERNEL_OPTIONS
 
 
-def _block_sparse_attention(
+def block_sparse_attention(
     query: torch.Tensor,
     key: torch.Tensor,
     value: torch.Tensor,
     block_masks: list[BlockMask],
     scaling: float | None,
+    tiles: dict | None = None,
 ) -> torch.Tensor:
-    """Returns ``[B, S, H, D]``."""
+    """Returns ``[B, S, H, D]``. ``tiles`` are the kernel options of a call the sliding tuning does not cover."""
     q_len = query.shape[-2]
     # fp32 rotary output beside 16-bit values would otherwise be a graph the warm-up never compiled.
     query, key, value = to_autocast_dtype(query, key, value)
@@ -229,7 +230,7 @@ def _block_sparse_attention(
     if records_grad:
         # A frozen input joins as a detached leaf, so the graph never depends on which projections train.
         query, key, value = (t if t.requires_grad else t.detach().requires_grad_() for t in (query, key, value))
-    kernel_options = _resolve_sliding_kernel_options(query)
+    kernel_options = _resolve_sliding_kernel_options(query) if tiles is None else tiles
     rows = zip(_padded_rows(query), _padded_rows(key), _padded_rows(value), block_masks, strict=True)
     with torch.set_grad_enabled(records_grad), torch.autocast(query.device.type, enabled=False):
         out = torch.cat(
@@ -481,7 +482,7 @@ def flex_sliding_attention(
     if eligible and _flex_serves(module, query, key, value, attention_mask, sliding_window, scaling):
         block_masks = row_block_masks(attention_mask)
         if block_masks is not None:
-            return _block_sparse_attention(query, key, value, block_masks, scaling), None
+            return block_sparse_attention(query, key, value, block_masks, scaling), None
     if mem_efficient_only and _varlen_serves(query, key, attention_mask):
         documents = causal_documents(attention_mask)
         if documents is not None:
@@ -563,7 +564,7 @@ def warm_flex_sliding_kernels(
             q = torch.zeros(q_shape, device=device, dtype=dtype, requires_grad=records_grad)
             k = torch.zeros(k_shape, device=device, dtype=dtype, requires_grad=records_grad)
             v = torch.zeros(v_shape, device=device, dtype=dtype, requires_grad=records_grad)
-            out = _block_sparse_attention(q, k, v, block_masks, call.scaling)
+            out = block_sparse_attention(q, k, v, block_masks, call.scaling)
             if records_grad:
                 out.sum().backward()
     _warmed_deterministic = torch.are_deterministic_algorithms_enabled()

@@ -17,10 +17,17 @@ from sentence_transformers import SentenceTransformer
 from transformers import AutoModel, AutoModelForCausalLM, AutoModelForSequenceClassification
 
 from halo.cli import TRAINING_ROOT, training_methods
+from halo.models.upstream.span_model import Gemma4ForSpanExtraction
 from tests.common.checkpoint_io import loading_problems
 from tests.common.models import QWEN3_0_6B
 from tests.common.repo import REPO_ROOT
-from tests.common.tiny_models import TINY_DENSE_FAMILY, TINY_MOE_FAMILIES, build_tiny_family_checkpoint
+from tests.common.tiny_models import (
+    TINY_DENSE_FAMILY,
+    TINY_GEMMA4_SPAN_FAMILY,
+    TINY_MOE_FAMILIES,
+    TinyFamily,
+    build_tiny_family_checkpoint,
+)
 from tests.common.tokenizers import load_cached_tokenizer
 
 RECIPES_DIR = REPO_ROOT / "tests" / "common" / "recipes"
@@ -108,6 +115,27 @@ def _labelled_prompts() -> DatasetDict:
     )
 
 
+def _span_records() -> DatasetDict:
+    """A document of two counts and, per record, a question each count answers and one about nothing in it."""
+    rng = random.Random(SEED)
+    rows = []
+    for _ in range(TRAIN_ROWS + TEST_ROWS):
+        apples, pears = rng.randint(2, 99), rng.randint(2, 99)
+        doc = f"Alice has {apples} apples and Bob has {pears} pears."
+        span = lambda count: [doc.index(str(count)), doc.index(str(count)) + len(str(count))]  # noqa: E731
+        rows.append(
+            {
+                "doc": doc,
+                "questions": [
+                    {"text": "How many apples does Alice have?", "spans": [span(apples)], "answerable": True},
+                    {"text": "How many pears does Bob have?", "spans": [span(pears)], "answerable": True},
+                    {"text": "How many cars does Carol have?", "spans": [], "answerable": False},
+                ],
+            }
+        )
+    return _split(rows)
+
+
 def _graded_completions() -> DatasetDict:
     rows = []
     for question, answer in _sums():
@@ -141,13 +169,15 @@ def _sentence_pairs() -> DatasetDict:
 class EntryScriptCase:
     """How one method's run is fed and its export read back. ``frozen_models`` counts models a launch loads beside the
     policy (DPO/KTO reference, distillation teacher). ``server_fields`` names a live-engine method's URL and port
-    fields."""
+    fields. ``family`` is the tiny model a method that trains one architecture only is run on, whatever ``--family``
+    says."""
 
     rows: Callable[[], DatasetDict]
     export: type = AutoModelForCausalLM
     model_fields: tuple[str, ...] = ("model_name_or_path",)
     server_fields: tuple[str, str] | None = None
     frozen_models: int = 0
+    family: TinyFamily | None = None
 
 
 CASES: dict[str, EntryScriptCase] = {
@@ -167,6 +197,7 @@ CASES: dict[str, EntryScriptCase] = {
     "preference/smpo": EntryScriptCase(_preference_pairs),
     "reward/reward-model": EntryScriptCase(_preference_pairs, export=AutoModelForSequenceClassification),
     "sft": EntryScriptCase(lambda: _conversations("prompt")),
+    "span": EntryScriptCase(_span_records, export=Gemma4ForSpanExtraction, family=TINY_GEMMA4_SPAN_FAMILY),
 }
 
 
@@ -301,13 +332,14 @@ def had_a_learning_signal(checkpoint: Path) -> bool:
     return any(entry.get("grad_norm", 0.0) > 0.0 for entry in _log_history(checkpoint))
 
 
-def build_tiny_model(path: Path, family: str) -> Path:
-    """Save the tiny model of ``family`` a run trains, with the Qwen3 tokenizer and chat template, at ``path``."""
+def build_tiny_model(path: Path, family: str, own: TinyFamily | None = None) -> Path:
+    """Save the tiny model a run trains, with the Qwen3 tokenizer and chat template, at ``path``: the case's ``own``
+    family at its own depth, else ``family`` at ``TINY_LAYERS``."""
     build_tiny_family_checkpoint(
-        TINY_FAMILIES[family],
+        own or TINY_FAMILIES[family],
         str(path),
         load_cached_tokenizer(QWEN3_0_6B),
-        overrides={"num_hidden_layers": TINY_LAYERS},
+        overrides=None if own else {"num_hidden_layers": TINY_LAYERS},
     )
     return path
 

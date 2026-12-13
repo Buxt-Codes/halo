@@ -38,6 +38,7 @@ changes.
 | `halo/trainers/reward/` | `agent-docs/training-methods/reward-modeling.md`, `agent-docs/training-methods/classification.md` |
 | `halo/trainers/distillation/` | `agent-docs/training-methods/distillation/{README,teacher-distillation,self-distillation,online-sdpg}.md` |
 | `halo/trainers/embedding/` | `agent-docs/training-methods/embedding.md` |
+| `halo/trainers/span/`, `halo/configs/span.py`, `halo/data/span_rows.py`, `halo/data/collators/span.py`, `halo/models/span_{heads,loss,metrics}.py`, `halo/models/upstream/span_model.py`, `halo/models/attention/span_attention.py`, `halo/entrypoints/span_evaluation.py` | `agent-docs/training-methods/span.md`, `agent-docs/reference/configuration-reference.md` |
 | any new trainer | `agent-docs/reference/trainer-architecture.md` + new method page + the section `README.md` |
 
 ## Distributed / parallelism

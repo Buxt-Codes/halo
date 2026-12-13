@@ -26,6 +26,7 @@ _SCRIPT_RULES = (
     ("examples/sft", "", "sft.py"),
     ("examples/classification", "", "classification.py"),
     ("examples/embedding", "", "embedding.py"),
+    ("examples/span", "", "span.py"),
     ("examples/reward", "", "reward/reward_model.py"),
     ("examples/preference", "dpo-", "preference/dpo.py"),
     ("examples/preference", "smpo-", "preference/smpo.py"),

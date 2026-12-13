@@ -69,7 +69,7 @@ def test_flex_sliding_scores_match_sdpa(ctx) -> None:
     build_wide_head_gemma4_reward_checkpoint(checkpoint, WORDS, seed=SEED)
     device = str(ctx.device)
     flex_calls = []
-    block_sparse = sdpa_flex_sliding._block_sparse_attention
+    block_sparse = sdpa_flex_sliding.block_sparse_attention
 
     def counting(*args, **kwargs):
         flex_calls.append(1)
@@ -77,7 +77,7 @@ def test_flex_sliding_scores_match_sdpa(ctx) -> None:
 
     with (
         ThreadPoolExecutor(max_workers=1) as executor,
-        patch.object(sdpa_flex_sliding, "_block_sparse_attention", counting),
+        patch.object(sdpa_flex_sliding, "block_sparse_attention", counting),
     ):
         reference, reference_impl, _ = _score(executor, checkpoint, device, "float32", flex=False)
         sdpa, sdpa_impl, _ = _score(executor, checkpoint, device, "bfloat16", flex=False)

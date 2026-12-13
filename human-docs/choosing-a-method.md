@@ -10,6 +10,7 @@ change. The last column is the name you pass to `halo launch`
 | SFT | Teach format, behavior or a domain from example conversations | conversations (`prompt`) | `sft` |
 | SFT (VLM) | Same, with images. `sft` takes the VLM path when a multimodal checkpoint meets image data | image conversations | `sft` |
 | Classification | Predict a sequence-level label (safety, topic, toxicity) | conversation (`prompt`) or raw text, + `label` | `classification` |
+| Span extraction | Highlight the spans of a document that answer each of many questions, on Gemma 4 | `doc`, `questions` with character `spans` | `span` |
 | Reward modeling | Train a Bradley-Terry scorer to use later | `chosen` / `rejected` pairs | `reward/reward-model` |
 | DPO | Align on preference pairs, held close to a reference model by a KL term | `chosen`, `rejected` (+ optional `prompt`) | `dpo` |
 | SMPO | Align on preference pairs without a reference model | `chosen`, `rejected` (+ optional `prompt`) | `smpo` |

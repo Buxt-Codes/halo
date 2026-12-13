@@ -89,7 +89,7 @@ def run(ctx):
     case = CASES[ARGS.method]
     scratch = Path(ctx.output_dir)
     served = case.server_fields is not None
-    model = SERVED_MODEL if served else str(build_tiny_model(scratch / "model", ARGS.family))
+    model = SERVED_MODEL if served else str(build_tiny_model(scratch / "model", ARGS.family, case.family))
     dataset_dir = scratch / "data"
     case.rows().save_to_disk(str(dataset_dir))
     config = write_run_config(

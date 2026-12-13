@@ -1,0 +1,37 @@
+# Gemma-4 E2B span extraction: one document, many questions, zero or more spans per question. See agent-docs/training-methods/span.md.
+# Launch: torchrun --nproc_per_node=1 scripts/training/span.py <this config>   (the released model trained on one H100)
+
+# --- Model ---
+model_name_or_path: google/gemma-4-E2B
+
+# --- Dataset: the directory scripts/before_training/prepare_span_dataset.py writes (train and test splits) ---
+dataset:
+- data/span
+
+# --- Attention & packing ---
+max_length: 131072             # tokens per packed row; documents are at most 32768 tokens and positions restart per document
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2   # per GPU: 2 rows of 131072 tokens, 262144 tokens per optimizer step on one GPU
+num_train_epochs: 1.0
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 100
+gradient_checkpointing: true
+gradient_checkpointing_plan: auto   # un-checkpoint layers while the measured step fits 85% of the device
+
+# --- Checkpointing & evaluation ---
+eval_strategy: steps
+eval_steps: 500
+save_steps: 100                # a restart resumes within ~30 min of work, with optimizer and scheduler state
+save_total_limit: 2            # the newest two, so a checkpoint cut off mid-write never leaves nothing to resume from
+output_dir: checkpoints/gemma-4-e2b-span
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+dataloader_num_workers: 2
+use_peft: false

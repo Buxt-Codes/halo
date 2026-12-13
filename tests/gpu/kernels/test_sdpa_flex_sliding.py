@@ -582,7 +582,7 @@ def test_fp32_parameters_under_autocast_run_the_warmed_graphs():
     warm_flex_sliding_kernels(model, dtype=torch.bfloat16)
     ids, position_ids = _packed_batch([300, 150, 40])
     arrived, compiled_dtypes = [], []
-    sliding, compiled = sdpa_flex_sliding._block_sparse_attention, sdpa_flex_sliding._compiled_flex
+    sliding, compiled = sdpa_flex_sliding.block_sparse_attention, sdpa_flex_sliding._compiled_flex
 
     def sliding_spy(query, key, value, *args):
         arrived.append({query.dtype, key.dtype, value.dtype})
@@ -594,7 +594,7 @@ def test_fp32_parameters_under_autocast_run_the_warmed_graphs():
 
     with (
         patch.object(torch._dynamo.config, "error_on_recompile", True),
-        patch.object(sdpa_flex_sliding, "_block_sparse_attention", sliding_spy),
+        patch.object(sdpa_flex_sliding, "block_sparse_attention", sliding_spy),
         patch.object(sdpa_flex_sliding, "_compiled_flex", compiled_spy),
         torch.autocast("cuda", dtype=torch.bfloat16),
     ):

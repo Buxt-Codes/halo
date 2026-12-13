@@ -293,6 +293,7 @@ _ROWS_PER_EXAMPLE: dict[str, int] = {
     "DistributedSelfDistillationTrainer": 1,
     "EmbeddingTrainer": 1,
     "OfflineGRPOTrainer": 1,
+    "SpanTrainer": 1,
 }
 
 TRAINER_ROSTER = distributed_trainer_classes()

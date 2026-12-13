@@ -176,6 +176,32 @@ TINY_GEMMA4_MOE_CONFIG = {
     "moe_intermediate_size": 16,
 }
 
+# The dense E2B shape the span model trains: sliding heads of 256 and global heads of 512, a KV-shared tail and per-layer
+# input embeddings, so a run takes the FlexAttention sliding path and the per-group global path.
+TINY_GEMMA4_SPAN_CONFIG = {
+    "vocab_size": 128,
+    "vocab_size_per_layer_input": 128,
+    "hidden_size": 64,
+    "hidden_size_per_layer_input": 8,
+    "intermediate_size": 128,
+    "num_hidden_layers": 6,
+    "num_attention_heads": 2,
+    "num_key_value_heads": 1,
+    "head_dim": 256,
+    "global_head_dim": 512,
+    "max_position_embeddings": 4096,
+    "sliding_window": 128,
+    "num_kv_shared_layers": 2,
+    "layer_types": [
+        "sliding_attention",
+        "sliding_attention",
+        "full_attention",
+        "sliding_attention",
+        "sliding_attention",
+        "full_attention",
+    ],
+}
+
 # Wide global heads (``global_head_dim`` 512, past flash's 256), the shape that resolves ``sdpa`` to flex-sliding.
 # Callers add ``layer_types``.
 TINY_GEMMA4_WIDE_HEAD_CONFIG = {

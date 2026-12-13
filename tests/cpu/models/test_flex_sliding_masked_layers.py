@@ -306,7 +306,7 @@ def test_full_layer_flex_matches_per_document_attention():
     k = torch.randn(1, kv_heads, seq, dim, dtype=torch.float64, generator=generator)
     v = torch.randn(1, kv_heads, seq, dim, dtype=torch.float64, generator=generator)
     with torch.no_grad(), patch.object(sdpa_flex_sliding, "_compiled_flex", flex_attention):
-        out = sdpa_flex_sliding._block_sparse_attention(
+        out = sdpa_flex_sliding.block_sparse_attention(
             q, k, v, sdpa_flex_sliding.row_block_masks(mask[None, None]), 0.2
         )
     expected, start = [], 0
