@@ -5,13 +5,15 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: ft-gemma
-- Model: google/gemma-4-E2B
-- Category (optimization tracks): none, a post-training track
-- Reference row (optimization tracks): none
-- Best-use tracks: modal
-- Team lead: @Buxt-Codes
-- Branch of the public fork that holds the final code: work
+| Field | Value |
+|---|---|
+| Track | ft-gemma |
+| Model | google/gemma-4-E2B |
+| Category (optimization tracks) | none, a post-training track |
+| Reference row (optimization tracks) | none |
+| Best-use tracks | modal |
+| Team lead | @Buxt-Codes |
+| Branch of the public fork that holds the final code | work |
 
 ## What changed and why
 
@@ -65,4 +67,4 @@ The model points at text and computes nothing. So Gemma 4 with reasoning does be
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: @Buxt-Codes, 2026-12-08
+@Buxt-Codes read and accepted the rules on 2026-12-08.

@@ -439,7 +439,7 @@ The class also overrides four `TrainingArguments` defaults: `learning_rate=1e-6`
 
 ## SpanConfig
 
-`SpanTrainer`. **Source:** `halo/configs/span.py`. [Span extraction](../training-methods/span.md#objective) explains the loss.
+`SpanTrainer` takes this config, and its source is `halo/configs/span.py`. [Span extraction](../training-methods/span.md#objective) explains the loss.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
@@ -750,7 +750,7 @@ These extend `CommonScriptArguments` with minimal additions:
 | `KTOScriptArguments` | `halo/configs/preference.py` | `completion_field` (`"completion"`), `label_field` (`"label"`) — KTO takes *unpaired* `{prompt, completion, label}` rows, or text `chosen`/`rejected` pairs that the trainer unpairs — and `images_field` (`None`) — VLM only: renamed to TRL's `images` spelling; the vision path refuses `precompute_ref_log_probs` and paired columns |
 | `RewardScriptArguments` | `halo/configs/reward.py` | `images_field` (`None`) — VLM only: image column, renamed to `images` and merged into the shared prompt conversation; declares the run VLM on a score-headed multimodal checkpoint ([reward VLMs](../training-methods/reward-modeling.md#vision-language)) |
 | `ClassificationScriptArguments` | `halo/configs/classification.py` | `text_field` (`None`) — raw-text column wrapped as one user turn when the dataset has no `prompt` conversation (e.g. text/label sets like imdb) |
-| `SpanScriptArguments` | `halo/configs/span.py` | *None.* |
+| `SpanScriptArguments` | `halo/configs/span.py` | None. |
 | `EmbeddingScriptArguments` | `halo/configs/embedding.py` | *None.* The script refuses inherited knobs it has no stage for: `pad_token`, `bos_token`, `eos_token`, `chat_template`, `force_chat_template`, `added_special_tokens`, `unfreeze_layers_patterns`, `freeze_layers_patterns`, `tools_field`, `reasoning_effort_field`, `log_decoded_samples`, `text_only_model` and a non-default `tokenizer_backend` |
 
 ## YAML shape
