@@ -13,6 +13,16 @@ update this file in the same commit as the manifest, and state no number here th
 | Team lead | @Buxt-Codes |
 | Branch of the public fork | work |
 
+## Links
+
+| What | Where |
+|---|---|
+| Writeup and demo (Hugging Face Space) | https://huggingface.co/spaces/buxtcodes/GemmaSpan |
+| Model | https://huggingface.co/buxtcodes/GemmaSpan-E2B |
+| Training data | https://huggingface.co/datasets/buxtcodes/GemmaSpan-data |
+| Eval data | https://huggingface.co/datasets/buxtcodes/GemmaSpan-eval |
+| Code | https://github.com/Buxt-Codes/halo/tree/work |
+
 ## What it does
 
 GemmaSpan marks the exact words in a document that answer a question. If the answer is not there, it says so.
