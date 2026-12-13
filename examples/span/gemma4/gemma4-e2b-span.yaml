@@ -6,7 +6,7 @@ model_name_or_path: google/gemma-4-E2B
 
 # --- Dataset: the directory scripts/before_training/prepare_span_dataset.py writes (train and test splits) ---
 dataset:
-- data/span
+- ./data/span
 
 # --- Attention & packing ---
 max_length: 131072             # tokens per packed row; documents are at most 32768 tokens and positions restart per document
