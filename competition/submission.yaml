@@ -82,7 +82,7 @@ result:
   value: 0.7613
   repeats: 3
   seed: 42
-  conditions: "base google/gemma-4-E2B with span heads drawn from the seed vs buxtcodes/GemmaSpan-E2B; training seed 42; evaluation seeds 0,1,2, 100 records sampled per file per seed (about 690 questions of the 743 per seed); default decode (peak_ratio 0.7, answer threshold 0.5); eval_data buxtcodes/GemmaSpan-eval (SQuAD2, CUAD, ContractNLI, CLAPnq, MultiSpanQA, TyDi); measured on one RTX 3090 Ti"
+  conditions: "base google/gemma-4-E2B with span heads drawn from the seed vs buxtcodes/GemmaSpan-E2B; training seed 42; evaluation seeds 0,1,2, 100 records sampled per file per seed (about 690 questions of the 743 per seed); default decode (peak_ratio 0.7, answer threshold 0.5); eval_data buxtcodes/GemmaSpan-eval (SQuAD2, CUAD, ContractNLI, CLAPnq, MultiSpanQA, TyDi); measured on one RTX 3090 Ti. run.hardware names the H100 on which the same command was rerun in the hopper-1.3.0 image, with results in notes and in competition/results/h100"
   points:
     - {label: "seed 0", baseline: 0.2723, value: 0.7623}
     - {label: "seed 1", baseline: 0.1089, value: 0.7635}
@@ -165,7 +165,7 @@ writeup: "https://huggingface.co/spaces/buxtcodes/GemmaSpan"         # address o
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/results/rtx3090ti", "competition/results/h100"]       # paths with logs, traces or profiles
+artifacts: ["competition/results/rtx3090ti", "competition/results/h100", "competition/results/full_test", "competition/results/training"]       # paths with logs, traces or profiles
 agents:
   - {name: "Claude Code", model: "claude-sonnet-5-5"}
   - {name: "Claude Code", model: "claude-opus-5-5"}          # coding agents used: - {name: "Claude Code", model: "..."}

@@ -1,0 +1,898 @@
+{
+ "_meta": {
+  "mock": false,
+  "generated_at": "2026-12-12T18:25:14Z",
+  "source": "bench/results/full_stats/ours_full_test.json (per-question scores of span-e2b-2 on all 31 test files), bench/results/cap32k.json, space/data/stats_test_composition.json; CIs recomputed (bootstrap over questions, seed 0)",
+  "schema_version": 1,
+  "generator": "space/build/make_real_data.py"
+ },
+ "totals": {
+  "files": 31,
+  "docs": 48510,
+  "questions": 91458,
+  "macro": 0.5890539760657,
+  "macro_ci95": [
+   0.5830600666409927,
+   0.5951991521163676
+  ],
+  "token_f1": 0.5602668427731168,
+  "token_f1_pooled": 0.6089900649780107,
+  "unanswerable_share": 0.22179579697784776
+ },
+ "per_file": [
+  {
+   "file": "adversarial_qa",
+   "task": "adversarial reading QA",
+   "n": 2537,
+   "docs": 415,
+   "score": 0.4466133780488556,
+   "ci95": [
+    0.43326827888808883,
+    0.45994295461780504
+   ],
+   "token_f1": 0.4563061920834471,
+   "exact_span": 0.11903823413480488,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.08356326369728025,
+   "mean_doc_tokens": 151.4623571147024
+  },
+  {
+   "file": "clapnq",
+   "task": "long-answer QA",
+   "n": 599,
+   "docs": 599,
+   "score": 0.733297774723017,
+   "ci95": [
+    0.707271828651958,
+    0.759188374496205
+   ],
+   "token_f1": 0.595513158855918,
+   "exact_span": 0.0033444816053511705,
+   "unanswerable_share": 0.5008347245409015,
+   "n_unanswerable": 300,
+   "abstain_precision": 0.9403508771929825,
+   "abstain_recall": 0.8933333333333333,
+   "abstain_auroc": 0.9732775919732441,
+   "false_abstain_rate": 0.056856187290969896,
+   "mean_doc_tokens": 224.70450751252088
+  },
+  {
+   "file": "conll_ner",
+   "task": "entity tagging",
+   "n": 1883,
+   "docs": 537,
+   "score": 0.8752981808509493,
+   "ci95": [
+    0.8649936011348863,
+    0.8854980300213716
+   ],
+   "token_f1": 0.863767149528452,
+   "exact_span": 0.44839142091152817,
+   "unanswerable_share": 0.20764737121614446,
+   "n_unanswerable": 391,
+   "abstain_precision": 0.8905109489051095,
+   "abstain_recall": 0.9360613810741688,
+   "abstain_auroc": 0.9877745246600796,
+   "false_abstain_rate": 0.030160857908847184,
+   "mean_doc_tokens": 143.8443972384493
+  },
+  {
+   "file": "contract_nli",
+   "task": "contract evidence (NLI)",
+   "n": 1036,
+   "docs": 61,
+   "score": 0.745378504709655,
+   "ci95": [
+    0.7242453849359924,
+    0.7648105120095546
+   ],
+   "token_f1": 0.7051048619104002,
+   "exact_span": 0.01468189233278956,
+   "unanswerable_share": 0.4083011583011583,
+   "n_unanswerable": 423,
+   "abstain_precision": 0.9020618556701031,
+   "abstain_recall": 0.8274231678486997,
+   "abstain_auroc": 0.963173787789386,
+   "false_abstain_rate": 0.06199021207177814,
+   "mean_doc_tokens": 2312.9893822393824
+  },
+  {
+   "file": "covid_qa",
+   "task": "biomedical QA",
+   "n": 11,
+   "docs": 2,
+   "score": 0.4560854318918835,
+   "ci95": [
+    0.31206349206349204,
+    0.6048858205713045
+   ],
+   "token_f1": 0.4560854318918835,
+   "exact_span": 0.0,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.0,
+   "mean_doc_tokens": 10735.545454545454
+  },
+  {
+   "file": "cuad",
+   "task": "contract clause review",
+   "n": 3977,
+   "docs": 97,
+   "score": 0.8672108068326423,
+   "ci95": [
+    0.8584683539824073,
+    0.8762399650694602
+   ],
+   "token_f1": 0.6412788066520358,
+   "exact_span": 0.11071744906997343,
+   "unanswerable_share": 0.7161176766406839,
+   "n_unanswerable": 2848,
+   "abstain_precision": 0.9539792387543252,
+   "abstain_recall": 0.9680477528089888,
+   "abstain_auroc": 0.9797153815149132,
+   "false_abstain_rate": 0.11780336581045173,
+   "mean_doc_tokens": 7760.19587628866
+  },
+  {
+   "file": "drop",
+   "task": "discrete reasoning QA",
+   "n": 1588,
+   "docs": 408,
+   "score": 0.5981607172832751,
+   "ci95": [
+    0.5853205371076173,
+    0.610533585584162
+   ],
+   "token_f1": 0.5984126064520409,
+   "exact_span": 0.1442065491183879,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.003778337531486146,
+   "mean_doc_tokens": 258.0465994962217
+  },
+  {
+   "file": "duorc",
+   "task": "movie-plot QA",
+   "n": 12459,
+   "docs": 2025,
+   "score": 0.5589872759790259,
+   "ci95": [
+    0.5522751087415453,
+    0.5657014965907216
+   ],
+   "token_f1": 0.5511840002424783,
+   "exact_span": 0.23023114355231145,
+   "unanswerable_share": 0.20828316879364314,
+   "n_unanswerable": 2595,
+   "abstain_precision": 0.7911360163015793,
+   "abstain_recall": 0.5984585741811176,
+   "abstain_auroc": 0.904395423227962,
+   "false_abstain_rate": 0.04156528791565288,
+   "mean_doc_tokens": 1043.9722289108274
+  },
+  {
+   "file": "faitheval",
+   "task": "faithfulness / counterfactual",
+   "n": 2489,
+   "docs": 2489,
+   "score": 0.30614704700683004,
+   "ci95": [
+    0.2868621936520691,
+    0.325431900361591
+   ],
+   "token_f1": null,
+   "exact_span": null,
+   "unanswerable_share": 1.0,
+   "n_unanswerable": 2489,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": null,
+   "mean_doc_tokens": 426.0691040578546
+  },
+  {
+   "file": "haystack_64k",
+   "task": "long-context needle search (64k)",
+   "n": 527,
+   "docs": 100,
+   "score": 0.4397493938236173,
+   "ci95": [
+    0.4101384155506385,
+    0.4679259972224014
+   ],
+   "token_f1": 0.4120544364767632,
+   "exact_span": 0.05919661733615222,
+   "unanswerable_share": 0.10246679316888045,
+   "n_unanswerable": 54,
+   "abstain_precision": 0.625,
+   "abstain_recall": 0.7407407407407407,
+   "abstain_auroc": 0.9547020593532222,
+   "false_abstain_rate": 0.0507399577167019,
+   "mean_doc_tokens": 63439.80834914611
+  },
+  {
+   "file": "haystack_grid",
+   "task": "long-context needle search",
+   "n": 1800,
+   "docs": 999,
+   "score": 0.524700013968194,
+   "ci95": [
+    0.5093603051928594,
+    0.5407090795073325
+   ],
+   "token_f1": 0.5053054515059489,
+   "exact_span": 0.10351201478743069,
+   "unanswerable_share": 0.09833333333333333,
+   "n_unanswerable": 177,
+   "abstain_precision": 0.6428571428571429,
+   "abstain_recall": 0.7627118644067796,
+   "abstain_auroc": 0.9627599026703009,
+   "false_abstain_rate": 0.04621072088724584,
+   "mean_doc_tokens": 12029.377222222221
+  },
+  {
+   "file": "mrqa_hotpot",
+   "task": "multi-hop QA",
+   "n": 3018,
+   "docs": 2997,
+   "score": 0.7099625662937855,
+   "ci95": [
+    0.6997864952585444,
+    0.7202878324482579
+   ],
+   "token_f1": 0.7099625662937855,
+   "exact_span": 0.27634194831013914,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.0003313452617627568,
+   "mean_doc_tokens": 248.8141153081511
+  },
+  {
+   "file": "mrqa_newsqa",
+   "task": "news QA",
+   "n": 3268,
+   "docs": 632,
+   "score": 0.5337272500607213,
+   "ci95": [
+    0.5231052856375497,
+    0.5441429953624246
+   ],
+   "token_f1": 0.5338146779327269,
+   "exact_span": 0.09302325581395349,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.0015299877600979193,
+   "mean_doc_tokens": 642.140758873929
+  },
+  {
+   "file": "mrqa_nq",
+   "task": "open-domain QA",
+   "n": 4968,
+   "docs": 4808,
+   "score": 0.6846756803533791,
+   "ci95": [
+    0.6760148178362146,
+    0.6936648993480619
+   ],
+   "token_f1": 0.6849215395666297,
+   "exact_span": 0.29790660225442833,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.00322061191626409,
+   "mean_doc_tokens": 256.8898953301127
+  },
+  {
+   "file": "mrqa_searchqa",
+   "task": "search-snippet QA",
+   "n": 10887,
+   "docs": 10887,
+   "score": 0.6642508314426026,
+   "ci95": [
+    0.6586798959854137,
+    0.6698833468322875
+   ],
+   "token_f1": 0.6642508314426026,
+   "exact_span": 0.12850188297970055,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.0,
+   "mean_doc_tokens": 971.1719481950951
+  },
+  {
+   "file": "mrqa_triviaqa",
+   "task": "trivia QA over web evidence",
+   "n": 5595,
+   "docs": 5545,
+   "score": 0.5640605560621748,
+   "ci95": [
+    0.5556298650673124,
+    0.5722977405304221
+   ],
+   "token_f1": 0.5642149146615736,
+   "exact_span": 0.11349419124218052,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.0032171581769436996,
+   "mean_doc_tokens": 937.1460232350313
+  },
+  {
+   "file": "multispanqa",
+   "task": "multi-answer QA",
+   "n": 1958,
+   "docs": 1941,
+   "score": 0.7116152599497413,
+   "ci95": [
+    0.695962704748659,
+    0.7271951847207342
+   ],
+   "token_f1": 0.6885687010855178,
+   "exact_span": 0.2842911877394636,
+   "unanswerable_share": 0.33350357507660877,
+   "n_unanswerable": 653,
+   "abstain_precision": 0.8786324786324786,
+   "abstain_recall": 0.7871362940275651,
+   "abstain_auroc": 0.9353505483093063,
+   "false_abstain_rate": 0.05440613026819923,
+   "mean_doc_tokens": 262.9632277834525
+  },
+  {
+   "file": "musique",
+   "task": "multi-hop QA + unanswerable",
+   "n": 3633,
+   "docs": 3633,
+   "score": 0.5375793607226638,
+   "ci95": [
+    0.5233530890903907,
+    0.5517760143518814
+   ],
+   "token_f1": 0.2150186887240655,
+   "exact_span": 0.037075718015665796,
+   "unanswerable_share": 0.47288742086429947,
+   "n_unanswerable": 1718,
+   "abstain_precision": 0.696604110813226,
+   "abstain_recall": 0.9074505238649593,
+   "abstain_auroc": 0.8937081493144314,
+   "false_abstain_rate": 0.35456919060052217,
+   "mean_doc_tokens": 2393.8142031379025
+  },
+  {
+   "file": "ontonotes_ner",
+   "task": "entity tagging",
+   "n": 6534,
+   "docs": 1201,
+   "score": 0.8718235702875258,
+   "ci95": [
+    0.8661868848694971,
+    0.8777046739217714
+   ],
+   "token_f1": 0.8504329292892396,
+   "exact_span": 0.46684966216216217,
+   "unanswerable_share": 0.2751760024487297,
+   "n_unanswerable": 1798,
+   "abstain_precision": 0.922784121805329,
+   "abstain_recall": 0.9438264738598443,
+   "abstain_auroc": 0.9893153851501668,
+   "false_abstain_rate": 0.029983108108108107,
+   "mean_doc_tokens": 140.0635139271503
+  },
+  {
+   "file": "ood_bioasq",
+   "task": "biomedical QA (unseen domain)",
+   "n": 833,
+   "docs": 829,
+   "score": 0.5206473506005592,
+   "ci95": [
+    0.49637330647482997,
+    0.5450376245122436
+   ],
+   "token_f1": 0.5334318583430502,
+   "exact_span": 0.14405762304921968,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.09123649459783914,
+   "mean_doc_tokens": 293.90276110444177
+  },
+  {
+   "file": "ood_drop",
+   "task": "discrete reasoning QA (unseen domain)",
+   "n": 983,
+   "docs": 248,
+   "score": 0.564913425533197,
+   "ci95": [
+    0.5477879138729648,
+    0.5825639214343893
+   ],
+   "token_f1": 0.5668914971959077,
+   "exact_span": 0.12614445574771108,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.01017293997965412,
+   "mean_doc_tokens": 271.40691759918616
+  },
+  {
+   "file": "ood_duorc",
+   "task": "movie-plot QA (unseen domain)",
+   "n": 242,
+   "docs": 69,
+   "score": 0.6034857743021531,
+   "ci95": [
+    0.5570820443226617,
+    0.651030359834262
+   ],
+   "token_f1": 0.6117502371120704,
+   "exact_span": 0.3181818181818182,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.06198347107438017,
+   "mean_doc_tokens": 699.7107438016529
+  },
+  {
+   "file": "ood_race",
+   "task": "exam reading (unseen domain)",
+   "n": 531,
+   "docs": 488,
+   "score": 0.37180330676782886,
+   "ci95": [
+    0.34389469974995,
+    0.40069449580654015
+   ],
+   "token_f1": 0.38006863424219584,
+   "exact_span": 0.08286252354048965,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.09792843691148775,
+   "mean_doc_tokens": 376.74952919020717
+  },
+  {
+   "file": "ood_relext",
+   "task": "relation extraction (unseen domain)",
+   "n": 2046,
+   "docs": 2018,
+   "score": 0.801226686909674,
+   "ci95": [
+    0.7889180466448233,
+    0.8135359267111825
+   ],
+   "token_f1": 0.8087780065577679,
+   "exact_span": 0.5576735092864125,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.0386119257086999,
+   "mean_doc_tokens": 39.860703812316714
+  },
+  {
+   "file": "ood_textbookqa",
+   "task": "textbook QA (unseen domain)",
+   "n": 671,
+   "docs": 308,
+   "score": 0.41803578316027823,
+   "ci95": [
+    0.39416935140645554,
+    0.4435460316130055
+   ],
+   "token_f1": 0.4200512540282081,
+   "exact_span": 0.10283159463487332,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.019374068554396422,
+   "mean_doc_tokens": 692.0119225037258
+  },
+  {
+   "file": "qasper",
+   "task": "scientific paper QA",
+   "n": 524,
+   "docs": 241,
+   "score": 0.32703844032872414,
+   "ci95": [
+    0.30000232864981813,
+    0.35486072603253616
+   ],
+   "token_f1": 0.2974255123253067,
+   "exact_span": 0.004310344827586207,
+   "unanswerable_share": 0.11450381679389313,
+   "n_unanswerable": 60,
+   "abstain_precision": 0.5862068965517241,
+   "abstain_recall": 0.5666666666666667,
+   "abstain_auroc": 0.8942528735632184,
+   "false_abstain_rate": 0.05172413793103448,
+   "mean_doc_tokens": 4896.347328244275
+  },
+  {
+   "file": "quoref",
+   "task": "coreference QA",
+   "n": 2368,
+   "docs": 450,
+   "score": 0.4804248964728009,
+   "ci95": [
+    0.4685019242212048,
+    0.4930650664590768
+   ],
+   "token_f1": 0.48090350007640453,
+   "exact_span": 0.11148648648648649,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.0033783783783783786,
+   "mean_doc_tokens": 444.9353885135135
+  },
+  {
+   "file": "ropes",
+   "task": "reasoning over situations",
+   "n": 1430,
+   "docs": 1430,
+   "score": 0.3672615791260923,
+   "ci95": [
+    0.35749292130490573,
+    0.3771351548563236
+   ],
+   "token_f1": 0.367960879825393,
+   "exact_span": 0.007692307692307693,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.0013986013986013986,
+   "mean_doc_tokens": 206.14195804195805
+  },
+  {
+   "file": "squad2",
+   "task": "extractive QA + unanswerable",
+   "n": 11193,
+   "docs": 1204,
+   "score": 0.750974304088602,
+   "ci95": [
+    0.7442154773868406,
+    0.7572146564375595
+   ],
+   "token_f1": 0.6867978301663754,
+   "exact_span": 0.2792158355538637,
+   "unanswerable_share": 0.530599481818994,
+   "n_unanswerable": 5939,
+   "abstain_precision": 0.9523903206767657,
+   "abstain_recall": 0.8151203906381546,
+   "abstain_auroc": 0.9576596937536442,
+   "false_abstain_rate": 0.046060144651693946,
+   "mean_doc_tokens": 166.5061198963638
+  },
+  {
+   "file": "subjqa",
+   "task": "review opinion QA",
+   "n": 1471,
+   "docs": 1459,
+   "score": 0.5198110887294375,
+   "ci95": [
+    0.49735735263136743,
+    0.5436566506756811
+   ],
+   "token_f1": 0.24922098655031885,
+   "exact_span": 0.01901743264659271,
+   "unanswerable_share": 0.5710401087695445,
+   "n_unanswerable": 840,
+   "abstain_precision": 0.7174163783160323,
+   "abstain_recall": 0.7404761904761905,
+   "abstain_auroc": 0.723128443136367,
+   "false_abstain_rate": 0.38827258320126784,
+   "mean_doc_tokens": 298.2318150917743
+  },
+  {
+   "file": "tydi_goldp",
+   "task": "Wikipedia QA",
+   "n": 399,
+   "docs": 390,
+   "score": 0.7057270217268142,
+   "ci95": [
+    0.6759120682401668,
+    0.7344932826987228
+   ],
+   "token_f1": 0.7085281421749936,
+   "exact_span": 0.3157894736842105,
+   "unanswerable_share": 0.0,
+   "n_unanswerable": 0,
+   "abstain_precision": null,
+   "abstain_recall": null,
+   "abstain_auroc": null,
+   "false_abstain_rate": 0.015037593984962405,
+   "mean_doc_tokens": 146.1453634085213
+  }
+ ],
+ "abstain": {
+  "threshold": 0.5,
+  "n_answerable": 71173,
+  "n_unanswerable": 20285,
+  "precision": 0.8533039647577092,
+  "recall": 0.7639142223317722,
+  "f1": 0.8061386396150344,
+  "false_abstain_rate": 0.0374299242690346
+ },
+ "by_doc_length": [
+  {
+   "label": "0-1k",
+   "lo": 0,
+   "hi": 1000,
+   "n": 68724,
+   "score": 0.6558632846752771,
+   "ci95": [
+    0.6532607132066655,
+    0.6586624055434798
+   ],
+   "n_files": 27,
+   "main_files": [
+    {
+     "file": "squad2",
+     "n": 11193
+    },
+    {
+     "file": "duorc",
+     "n": 7558
+    },
+    {
+     "file": "ontonotes_ner",
+     "n": 6534
+    }
+   ]
+  },
+  {
+   "label": "1-2k",
+   "lo": 1000,
+   "hi": 2000,
+   "n": 12089,
+   "score": 0.592384526788161,
+   "ci95": [
+    0.5857438684717019,
+    0.598572788607062
+   ],
+   "n_files": 17,
+   "main_files": [
+    {
+     "file": "mrqa_searchqa",
+     "n": 5544
+    },
+    {
+     "file": "duorc",
+     "n": 3839
+    },
+    {
+     "file": "mrqa_triviaqa",
+     "n": 873
+    }
+   ]
+  },
+  {
+   "label": "2-4k",
+   "lo": 2000,
+   "hi": 4000,
+   "n": 5678,
+   "score": 0.552672323953037,
+   "ci95": [
+    0.5412116800631012,
+    0.5641536872406385
+   ],
+   "n_files": 10,
+   "main_files": [
+    {
+     "file": "musique",
+     "n": 2786
+    },
+    {
+     "file": "duorc",
+     "n": 932
+    },
+    {
+     "file": "cuad",
+     "n": 902
+    }
+   ]
+  },
+  {
+   "label": "4-8k",
+   "lo": 4000,
+   "hi": 8000,
+   "n": 2084,
+   "score": 0.6884341938841054,
+   "ci95": [
+    0.6717848605597897,
+    0.7041705021014479
+   ],
+   "n_files": 8,
+   "main_files": [
+    {
+     "file": "cuad",
+     "n": 1148
+    },
+    {
+     "file": "haystack_grid",
+     "n": 371
+    },
+    {
+     "file": "qasper",
+     "n": 277
+    }
+   ]
+  },
+  {
+   "label": "8-16k",
+   "lo": 8000,
+   "hi": 16000,
+   "n": 1156,
+   "score": 0.697517714764543,
+   "ci95": [
+    0.6754581588109477,
+    0.717907766737848
+   ],
+   "n_files": 5,
+   "main_files": [
+    {
+     "file": "cuad",
+     "n": 738
+    },
+    {
+     "file": "haystack_grid",
+     "n": 373
+    },
+    {
+     "file": "qasper",
+     "n": 26
+    }
+   ]
+  },
+  {
+   "label": "16-24k",
+   "lo": 16000,
+   "hi": 24000,
+   "n": 652,
+   "score": 0.6417981831557001,
+   "ci95": [
+    0.6147137119272615,
+    0.6698386877072191
+   ],
+   "n_files": 3,
+   "main_files": [
+    {
+     "file": "cuad",
+     "n": 328
+    },
+    {
+     "file": "haystack_grid",
+     "n": 319
+    },
+    {
+     "file": "qasper",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "label": "24-32k",
+   "lo": 24000,
+   "hi": 32000,
+   "n": 458,
+   "score": 0.5113689898996951,
+   "ci95": [
+    0.48005373801949996,
+    0.5430541330996248
+   ],
+   "n_files": 2,
+   "main_files": [
+    {
+     "file": "haystack_grid",
+     "n": 335
+    },
+    {
+     "file": "cuad",
+     "n": 123
+    }
+   ]
+  },
+  {
+   "label": ">32k",
+   "lo": 32000,
+   "hi": null,
+   "n": 617,
+   "score": 0.46951657473230474,
+   "ci95": [
+    0.4420182211618585,
+    0.4960269826721306
+   ],
+   "n_files": 3,
+   "main_files": [
+    {
+     "file": "haystack_64k",
+     "n": 527
+    },
+    {
+     "file": "cuad",
+     "n": 82
+    },
+    {
+     "file": "haystack_grid",
+     "n": 8
+    }
+   ]
+  }
+ ],
+ "by_doc_length_note": "Pooled over questions of all files in each length bin, so each bin mixes different sources (the long bins are mostly haystack, cuad, qasper and musique); read it as descriptive, not causal. Documents over 24k tokens were read in windows.",
+ "cap32k": {
+  "label": "Documents of at most 32k tokens",
+  "files": 30,
+  "questions": 90841,
+  "macro": 0.5941785438125794,
+  "dropped_by_file": {
+   "cuad": 82,
+   "haystack_64k": 527,
+   "haystack_grid": 8
+  },
+  "source": "bench/results/cap32k.json full_cap"
+ },
+ "metric_definitions": [
+  {
+   "name": "span score",
+   "definition": "Per question: if the model abstains, 1 when the question is unanswerable and 0 otherwise; if it answers, the token-level F1 between predicted and gold spans (0 for an answer to an unanswerable question). Tokens are Gemma tokenizer tokens."
+  },
+  {
+   "name": "macro",
+   "definition": "Mean over test files of the per-file mean span score, so every file counts equally whatever its size."
+  },
+  {
+   "name": "token F1",
+   "definition": "Token-level F1 between predicted and gold spans on answerable questions only. 'token_f1' in totals is the mean over files; 'token_f1_pooled' pools all answerable questions."
+  },
+  {
+   "name": "abstain precision / recall",
+   "definition": "Abstain = the model's answerable probability below 0.5. Precision: share of abstentions that were on unanswerable questions. Recall: share of unanswerable questions where the model abstained."
+  },
+  {
+   "name": "false abstain rate",
+   "definition": "Share of answerable questions where the model said 'not in document'."
+  },
+  {
+   "name": "95% CI",
+   "definition": "Bootstrap percentile interval (2,000 resamples of questions inside each file, seed 0)."
+  }
+ ]
+}
