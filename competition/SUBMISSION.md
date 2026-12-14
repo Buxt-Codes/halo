@@ -47,7 +47,7 @@ The base model is `google/gemma-4-E2B` with span heads drawn from the seed. Each
 
 We also reran the command in the Halo hopper-1.3.0 image on one H100. The trained model scored 0.7633, 0.7636 and 0.7582 and the base model 0.2662, 0.1095 and 0.3121 for seeds 0, 1 and 2.
 
-On the full test split of 91,458 questions in 31 files, GemmaSpan scores 0.5891. The eval subset holds only the six sources with open licences, and they are easier.
+On the full test split of 91,458 questions in 31 files, GemmaSpan scores 0.5891. The eval subset holds six of the test sources, all with open licences, and they are easier.
 
 ## Reproduce
 
